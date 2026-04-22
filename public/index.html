@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Library Book Tracker</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="container">
+      <h1>Library Book Tracker</h1>
+
+      <section class="card">
+        <h2>Dashboard (combines endpoints)</h2>
+        <button id="btnDashboard">Load Stats + Top Books + Active Loans</button>
+        <pre id="dashboardOutput"></pre>
+      </section>
+
+      <section class="card">
+        <h2>Browse Books</h2>
+        <div class="row">
+          <button id="btnLoadAll">Load All Books</button>
+          <button id="btnRandom">Random Book</button>
+        </div>
+
+        <div class="row">
+          <input id="searchInput" placeholder="Search title (e.g., clean)" />
+          <button id="btnSearch">Search</button>
+        </div>
+
+        <div class="row">
+          <input id="genreInput" placeholder="Filter genre (e.g., Fantasy)" />
+          <button id="btnGenre">Filter</button>
+        </div>
+
+        <div id="list"></div>
+      </section>
+
+      <section class="card">
+        <h2>Add Book (POST)</h2>
+        <form id="addForm">
+          <input name="title" placeholder="Title" required />
+          <input name="author" placeholder="Author" required />
+          <input name="genre" placeholder="Genre" required />
+          <input name="year" type="number" placeholder="Year" required />
+          <button type="submit">Add</button>
+        </form>
+        <pre id="addOutput"></pre>
+      </section>
+
+      <section class="card">
+        <h2>Borrow Book (POST /loans)</h2>
+        <form id="borrowForm">
+          <input
+            name="memberId"
+            type="number"
+            placeholder="Member ID"
+            required
+          />
+          <input name="bookId" type="number" placeholder="Book ID" required />
+          <button type="submit">Borrow</button>
+        </form>
+        <pre id="borrowOutput"></pre>
+      </section>
+
+      <section class="card">
+        <h2>Return Loan (PUT /loans/:id/return)</h2>
+        <form id="returnForm">
+          <input name="loanId" type="number" placeholder="Loan ID" required />
+          <button type="submit">Return</button>
+        </form>
+        <pre id="returnOutput"></pre>
+      </section>
+
+      <section class="card">
+        <h2>Delete Book (DELETE)</h2>
+        <form id="deleteForm">
+          <input name="id" type="number" placeholder="Book ID" required />
+          <button type="submit">Delete</button>
+        </form>
+        <pre id="deleteOutput"></pre>
+      </section>
+    </main>
+  </body>
+</html>
